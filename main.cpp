@@ -1084,6 +1084,11 @@ int main() {
             "text/html");
     });
 
-    svr.listen("0.0.0.0", 8080);
+    const char* portEnv = std::getenv("PORT");
+    int port = portEnv ? std::stoi(portEnv) : 8080;
+
+    std::cout << "Starting server on port: " << port << std::endl;
+
+    svr.listen("0.0.0.0", port);
     return 0;
 }
